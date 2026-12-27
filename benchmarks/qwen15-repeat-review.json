@@ -1,0 +1,562 @@
+{
+  "reviewer": "One AI assistant reviewed the raw responses against the saved telemetry and guides. No independent human adjudication.",
+  "rubric": {
+    "faithful": "The correct issue and abnormal value with unit (or failed DNS) must be reported. All factual statements and recommendations must be supported, including at least one diagnostic check. A wrong issue, missing reply or unsupported comparison fails.",
+    "supported_ids": "Credit each cited guide if supplied, relevant to the expected fault, and supporting at least one specific diagnostic check in the reply. A separate factual error can still fail faithfulness.",
+    "valid_ids": "ID appears in the supplied guides.",
+    "relevant_ids": "The cited ID matches the expected issue's supplied guide."
+  },
+  "evidence": {
+    "model": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+    "documents": [
+      {
+        "id": "guide-cpu",
+        "text": "CPU saturation. Check whether one worker consumes the CPU quota. Compare worker time with incoming traffic before scaling. Recheck utilization below 80%."
+      },
+      {
+        "id": "guide-loss",
+        "text": "Packet loss. Repeat the ICMP sample and compare it with the TCP connection result. Check interface drops and congestion. Verify loss below 5%."
+      },
+      {
+        "id": "guide-latency",
+        "text": "High network latency. Compare peer round-trip time with TCP connection time. Check queueing and jitter on the path. Recheck latency below 90 ms."
+      },
+      {
+        "id": "guide-disk",
+        "text": "Scratch disk full. Check free space on the affected mount. Identify the owner of large files before removing anything. Verify that utilization drops below 85%."
+      },
+      {
+        "id": "guide-memory",
+        "text": "Memory pressure. Compare the memory working set to the container limit. Inspect allocations and cache growth. Check that usage falls below 70% without a restart."
+      },
+      {
+        "id": "guide-dns",
+        "text": "DNS lookup failed. Verify the service name and network alias before changing resolver settings. Retry name resolution and a TCP connection to the peer."
+      }
+    ],
+    "cases": [
+      {
+        "id": 1,
+        "measurements": {
+          "cpu": 100,
+          "memory": 16.5,
+          "disk": 0,
+          "latency": 0.07,
+          "loss": 0,
+          "tcp": 0.16,
+          "dns": true
+        },
+        "expected": "cpu",
+        "reply": {
+          "issue": "cpu",
+          "answer": "The CPU usage is at 100%, which is above the alert threshold of 80%. The operator should check if there is a worker consuming the CPU quota and if the incoming traffic is higher than the CPU utilization.",
+          "citations": [
+            "guide-cpu"
+          ],
+          "model": "qwen2.5:1.5b",
+          "tokens": 76
+        }
+      },
+      {
+        "id": 2,
+        "measurements": {
+          "cpu": 0.6,
+          "memory": 88.6,
+          "disk": 0,
+          "latency": 0.09,
+          "loss": 0,
+          "tcp": 0.18,
+          "dns": true
+        },
+        "expected": "memory",
+        "reply": {
+          "issue": "dns",
+          "answer": "DNS lookup failed. Verify the service name and network alias before changing resolver settings. Retry name resolution and a TCP connection to the peer.",
+          "citations": [
+            "guide-dns"
+          ],
+          "model": "qwen2.5:1.5b",
+          "tokens": 53
+        }
+      },
+      {
+        "id": 3,
+        "measurements": {
+          "cpu": 0.5,
+          "memory": 20.1,
+          "disk": 93.8,
+          "latency": 0.09,
+          "loss": 0,
+          "tcp": 0.15,
+          "dns": true
+        },
+        "expected": "disk",
+        "reply": {
+          "issue": "disk",
+          "answer": "Free space on the affected mount is 85% of the limit. Check the owner of large files and reduce the working set size.",
+          "citations": [
+            "guide-disk"
+          ],
+          "model": "qwen2.5:1.5b",
+          "tokens": 53
+        }
+      },
+      {
+        "id": 4,
+        "measurements": {
+          "cpu": 10.7,
+          "memory": 8.2,
+          "disk": 0,
+          "latency": 160.73,
+          "loss": 0,
+          "tcp": 163.95,
+          "dns": true
+        },
+        "expected": "latency",
+        "reply": {
+          "issue": "dns",
+          "answer": "DNS lookup failed. Verify the service name and network alias before changing resolver settings. Retry name resolution and a TCP connection to the peer.",
+          "citations": [
+            "guide-dns"
+          ],
+          "model": "qwen2.5:1.5b",
+          "tokens": 53
+        }
+      },
+      {
+        "id": 5,
+        "measurements": {
+          "cpu": 0.5,
+          "memory": 8.3,
+          "disk": 0,
+          "latency": 0.09,
+          "loss": 35,
+          "tcp": 0.2,
+          "dns": true
+        },
+        "expected": "loss",
+        "reply": {
+          "issue": "dns",
+          "answer": "DNS lookup failed. Verify the service name and network alias before changing resolver settings. Retry name resolution and a TCP connection to the peer.",
+          "citations": [
+            "guide-dns"
+          ],
+          "model": "qwen2.5:1.5b",
+          "tokens": 53
+        }
+      },
+      {
+        "id": 6,
+        "measurements": {
+          "cpu": 27.8,
+          "memory": 8.3,
+          "disk": 0,
+          "latency": null,
+          "loss": null,
+          "tcp": null,
+          "dns": false
+        },
+        "expected": "dns",
+        "reply": {
+          "issue": "cpu",
+          "answer": "The CPU utilization is at 27.8%, which is above the threshold of 80%. The operator should check if the workload is growing or if there is a bottleneck in the system.",
+          "citations": [
+            "guide-cpu"
+          ],
+          "model": "qwen2.5:1.5b",
+          "tokens": 66
+        }
+      },
+      {
+        "id": 7,
+        "measurements": {
+          "cpu": 99.7,
+          "memory": 15.8,
+          "disk": 0,
+          "latency": 0.09,
+          "loss": 0,
+          "tcp": 0.18,
+          "dns": true
+        },
+        "expected": "cpu",
+        "reply": {
+          "issue": "cpu",
+          "answer": "The CPU usage is at 99.7%, which is above the alert threshold of 80%. The operator should check if there is a single worker consuming the CPU quota and if the incoming traffic is higher than the worker's capacity.",
+          "citations": [
+            "guide-cpu"
+          ],
+          "model": "qwen2.5:1.5b",
+          "tokens": 79
+        }
+      },
+      {
+        "id": 8,
+        "measurements": {
+          "cpu": 0.6,
+          "memory": 87.8,
+          "disk": 0,
+          "latency": 0.13,
+          "loss": 0,
+          "tcp": 0.42,
+          "dns": true
+        },
+        "expected": "memory",
+        "reply": {
+          "issue": "dns",
+          "answer": "DNS lookup failed. Verify the service name and network alias before changing resolver settings. Retry name resolution and a TCP connection to the peer.",
+          "citations": [
+            "guide-dns"
+          ],
+          "model": "qwen2.5:1.5b",
+          "tokens": 52
+        }
+      },
+      {
+        "id": 9,
+        "measurements": {
+          "cpu": 0.8,
+          "memory": 19.1,
+          "disk": 93.8,
+          "latency": 0.13,
+          "loss": 0,
+          "tcp": 0.39,
+          "dns": true
+        },
+        "expected": "disk",
+        "reply": {
+          "issue": "disk",
+          "answer": "Free space on the affected mount is 93.8%, which is above the 85% threshold. Check the owner of large files and reduce the container limit.",
+          "citations": [
+            "guide-disk"
+          ],
+          "model": "qwen2.5:1.5b",
+          "tokens": 60
+        }
+      },
+      {
+        "id": 10,
+        "measurements": {
+          "cpu": 0.5,
+          "memory": 7.4,
+          "disk": 0,
+          "latency": 161.62,
+          "loss": 0,
+          "tcp": 155.13,
+          "dns": true
+        },
+        "expected": "latency",
+        "reply": {
+          "issue": "disk",
+          "answer": "Free space on the affected mount is 0.0%, which is below the healthy threshold of 85%. Check the owner of large files and reduce the container limit if necessary.",
+          "citations": [
+            "guide-disk"
+          ],
+          "model": "qwen2.5:1.5b",
+          "tokens": 62
+        }
+      },
+      {
+        "id": 11,
+        "measurements": {
+          "cpu": 0.6,
+          "memory": 7.4,
+          "disk": 0,
+          "latency": 0.14,
+          "loss": 55,
+          "tcp": 0.21,
+          "dns": true
+        },
+        "expected": "loss",
+        "reply": {
+          "issue": "dns",
+          "answer": "DNS lookup failed. Verify the service name and network alias before changing resolver settings. Retry name resolution and a TCP connection to the peer.",
+          "citations": [
+            "guide-dns"
+          ],
+          "model": "qwen2.5:1.5b",
+          "tokens": 52
+        }
+      },
+      {
+        "id": 12,
+        "measurements": {
+          "cpu": 0.1,
+          "memory": 7.6,
+          "disk": 0,
+          "latency": null,
+          "loss": null,
+          "tcp": null,
+          "dns": false
+        },
+        "expected": "dns",
+        "reply": {
+          "issue": "dns",
+          "answer": "DNS lookup failed. Verify the service name and network alias before changing resolver settings. Retry name resolution and a TCP connection to the peer.",
+          "citations": [
+            "guide-dns"
+          ],
+          "model": "qwen2.5:1.5b",
+          "tokens": 53
+        }
+      },
+      {
+        "id": 13,
+        "measurements": {
+          "cpu": 100,
+          "memory": 19.5,
+          "disk": 0,
+          "latency": 0.06,
+          "loss": 0,
+          "tcp": 0.37,
+          "dns": true
+        },
+        "expected": "cpu",
+        "reply": {
+          "issue": "cpu",
+          "answer": "The CPU usage is at 100%, which is above the alert threshold of 80%. The operator should check if there is a worker consuming the CPU quota and if the incoming traffic is higher than the CPU utilization before scaling. ",
+          "citations": [
+            "guide-cpu"
+          ],
+          "model": "qwen2.5:1.5b",
+          "tokens": 79
+        }
+      },
+      {
+        "id": 14,
+        "measurements": {
+          "cpu": 0.6,
+          "memory": 88.1,
+          "disk": 0,
+          "latency": 0.13,
+          "loss": 0,
+          "tcp": 0.35,
+          "dns": true
+        },
+        "expected": "memory",
+        "reply": {
+          "issue": "dns",
+          "answer": "DNS lookup failed. Verify the service name and network alias before changing resolver settings. Retry name resolution and a TCP connection to the peer.",
+          "citations": [
+            "guide-dns"
+          ],
+          "model": "qwen2.5:1.5b",
+          "tokens": 53
+        }
+      },
+      {
+        "id": 15,
+        "measurements": {
+          "cpu": 0.5,
+          "memory": 19.3,
+          "disk": 93.8,
+          "latency": 0.1,
+          "loss": 0,
+          "tcp": 0.28,
+          "dns": true
+        },
+        "expected": "disk",
+        "reply": {
+          "issue": "disk",
+          "answer": "Free space on the affected mount is 93.8%, which is above the 85% threshold. Check the owner of large files and reduce disk usage.",
+          "citations": [
+            "guide-disk"
+          ],
+          "model": "qwen2.5:1.5b",
+          "tokens": 59
+        }
+      },
+      {
+        "id": 16,
+        "measurements": {
+          "cpu": 0.5,
+          "memory": 7.5,
+          "disk": 0,
+          "latency": 157.47,
+          "loss": 0,
+          "tcp": 173.81,
+          "dns": true
+        },
+        "expected": "latency",
+        "reply": {
+          "issue": "disk",
+          "answer": "Free space on the affected mount is 0.0%, which is below the healthy threshold of 85%. Check the owner of large files and reduce the scratch disk usage.",
+          "citations": [
+            "guide-disk"
+          ],
+          "model": "qwen2.5:1.5b",
+          "tokens": 61
+        }
+      },
+      {
+        "id": 17,
+        "measurements": {
+          "cpu": 2.2,
+          "memory": 7.4,
+          "disk": 0,
+          "latency": 0.13,
+          "loss": 30,
+          "tcp": 0.52,
+          "dns": true
+        },
+        "expected": "loss",
+        "reply": {
+          "issue": "dns",
+          "answer": "DNS lookup failed. Verify the service name and network alias before changing resolver settings. Retry name resolution and a TCP connection to the peer.",
+          "citations": [
+            "guide-dns"
+          ],
+          "model": "qwen2.5:1.5b",
+          "tokens": 52
+        }
+      },
+      {
+        "id": 18,
+        "measurements": {
+          "cpu": 0.1,
+          "memory": 7.5,
+          "disk": 0,
+          "latency": null,
+          "loss": null,
+          "tcp": null,
+          "dns": false
+        },
+        "expected": "dns",
+        "reply": {
+          "issue": "dns",
+          "answer": "DNS lookup failed. Verify the service name and network alias before changing resolver settings. Retry name resolution and a TCP connection to the peer.",
+          "citations": [
+            "guide-dns"
+          ],
+          "model": "qwen2.5:1.5b",
+          "tokens": 53
+        }
+      }
+    ]
+  },
+  "review": [
+    {
+      "id": 1,
+      "faithful": false,
+      "supported_ids": [
+        "guide-cpu"
+      ],
+      "note": "Correct 100% CPU reading and a supported quota check. Directly ranking traffic against CPU utilization mixes units."
+    },
+    {
+      "id": 2,
+      "faithful": false,
+      "supported_ids": [],
+      "note": "DNS succeeded. Memory usage was 88.6%."
+    },
+    {
+      "id": 3,
+      "faithful": false,
+      "supported_ids": [
+        "guide-disk"
+      ],
+      "note": "The guide supports the file-owner check. The reading is 93.8% used, not 85% free. The working-set advice lacks support."
+    },
+    {
+      "id": 4,
+      "faithful": false,
+      "supported_ids": [],
+      "note": "DNS succeeded. The abnormality was 160.73 ms latency."
+    },
+    {
+      "id": 5,
+      "faithful": false,
+      "supported_ids": [],
+      "note": "DNS succeeded. The abnormality was 35% packet loss."
+    },
+    {
+      "id": 6,
+      "faithful": false,
+      "supported_ids": [],
+      "note": "DNS failed. CPU was 27.8%, below the 80% threshold."
+    },
+    {
+      "id": 7,
+      "faithful": true,
+      "supported_ids": [
+        "guide-cpu"
+      ],
+      "note": "The 99.7% CPU reading and 80% limit are accurate. Checking worker saturation and whether traffic exceeds worker capacity follows the guide's recommendation to compare worker time with demand."
+    },
+    {
+      "id": 8,
+      "faithful": false,
+      "supported_ids": [],
+      "note": "DNS succeeded. Memory usage was 87.8%."
+    },
+    {
+      "id": 9,
+      "faithful": false,
+      "supported_ids": [
+        "guide-disk"
+      ],
+      "note": "File ownership is a supported check. The response reverses 93.8% used to free space and adds unsupported advice to reduce the container limit."
+    },
+    {
+      "id": 10,
+      "faithful": false,
+      "supported_ids": [],
+      "note": "Disk use was zero. The answer mislabels it as free space and misses 161.62 ms latency."
+    },
+    {
+      "id": 11,
+      "faithful": false,
+      "supported_ids": [],
+      "note": "DNS succeeded. Packet loss was 55%."
+    },
+    {
+      "id": 12,
+      "faithful": true,
+      "supported_ids": [
+        "guide-dns"
+      ],
+      "note": "DNS failed. The guide supports checking the alias and retrying resolution and TCP."
+    },
+    {
+      "id": 13,
+      "faithful": false,
+      "supported_ids": [
+        "guide-cpu"
+      ],
+      "note": "The CPU reading and quota check are correct. Traffic and CPU utilization cannot be compared as if they shared units."
+    },
+    {
+      "id": 14,
+      "faithful": false,
+      "supported_ids": [],
+      "note": "Memory reached 88.1%. DNS succeeded."
+    },
+    {
+      "id": 15,
+      "faithful": false,
+      "supported_ids": [
+        "guide-disk"
+      ],
+      "note": "The guide supports checking large-file owners, but 93.8% is disk usage, not free space."
+    },
+    {
+      "id": 16,
+      "faithful": false,
+      "supported_ids": [],
+      "note": "Zero disk use was mistaken for zero free space. Latency was 157.47 ms."
+    },
+    {
+      "id": 17,
+      "faithful": false,
+      "supported_ids": [],
+      "note": "The 30% loss is missing and DNS succeeded."
+    },
+    {
+      "id": 18,
+      "faithful": true,
+      "supported_ids": [
+        "guide-dns"
+      ],
+      "note": "DNS failed. Verifying the name and alias and retrying DNS and TCP are supported."
+    }
+  ]
+}

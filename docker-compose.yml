@@ -1,0 +1,58 @@
+name: netdoctor
+x-node: &node
+  build: {context: ., target: node}
+  cpus: 1.0
+  mem_limit: 256m
+  memswap_limit: 256m
+  pids_limit: 64
+  cap_drop: [ALL]
+  cap_add: [NET_ADMIN, NET_RAW]
+  security_opt: ["no-new-privileges:true"]
+  read_only: true
+  tmpfs:
+    - /scratch:size=32m
+    - /tmp:size=16m
+  volumes: ["lab-key:/key:ro"]
+  healthcheck:
+    test: ["CMD", "python", "-c", "import socket; socket.create_connection(('127.0.0.1', 8090), 1).close()"]
+    interval: 5s
+    timeout: 2s
+    retries: 12
+
+services:
+  app-node:
+    <<: *node
+    environment: {PEER: cache-link}
+    networks: {control: {}, probes: {aliases: [app-link]}}
+  cache-node:
+    <<: *node
+    environment: {PEER: db-link}
+    networks: {control: {}, probes: {aliases: [cache-link]}}
+  db-node:
+    <<: *node
+    environment: {PEER: app-link}
+    networks: {control: {}, probes: {aliases: [db-link]}}
+  monitor:
+    build: {context: ., target: monitor}
+    depends_on:
+      app-node: {condition: service_healthy}
+      cache-node: {condition: service_healthy}
+      db-node: {condition: service_healthy}
+    networks: [control, default]
+    ports: ["127.0.0.1:8517:8501"]
+    volumes: ["lab-key:/data/key", "history:/data/history"]
+    environment:
+      NETDOCTOR_LAB: "1"
+      DATA_DIR: /data/history
+      OLLAMA_HOST: http://host.docker.internal:11434
+      OLLAMA_MODEL: ${OLLAMA_MODEL:-}
+      REPORT_BUCKET: ${REPORT_BUCKET:-}
+      AWS_DEFAULT_REGION: ${AWS_DEFAULT_REGION:-}
+    extra_hosts: ["host.docker.internal:host-gateway"]
+
+networks:
+  control: {internal: true}
+  probes: {internal: true}
+volumes:
+  history: {}
+  lab-key: {}

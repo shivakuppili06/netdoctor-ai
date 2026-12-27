@@ -1,0 +1,357 @@
+{
+  "summary": {
+    "mode": "docker",
+    "utc": "2026-12-27T05:56:01.850306+00:00",
+    "attempts": 18,
+    "completed": 18,
+    "accuracy_pct": 100.0,
+    "mean_seconds": 1.08,
+    "mean_mcp_calls": 4,
+    "verified_pct": 100.0,
+    "model": null
+  },
+  "cases": [
+    {
+      "node": "app-node",
+      "expected": "cpu",
+      "predicted": "cpu",
+      "verified": true,
+      "seconds": 1.12569,
+      "calls": 4,
+      "model_issue": null,
+      "measurements": {
+        "cpu": 100,
+        "disk": 0.0,
+        "memory": 16.5,
+        "loss": 0.0,
+        "latency": 0.07,
+        "jitter": 0.03,
+        "dns": true,
+        "tcp": 0.16
+      }
+    },
+    {
+      "node": "app-node",
+      "expected": "memory",
+      "predicted": "memory",
+      "verified": true,
+      "seconds": 1.113,
+      "calls": 4,
+      "model_issue": null,
+      "measurements": {
+        "cpu": 0.6,
+        "disk": 0.0,
+        "memory": 88.6,
+        "loss": 0.0,
+        "latency": 0.09,
+        "jitter": 0.03,
+        "dns": true,
+        "tcp": 0.18
+      }
+    },
+    {
+      "node": "app-node",
+      "expected": "disk",
+      "predicted": "disk",
+      "verified": true,
+      "seconds": 1.11213,
+      "calls": 4,
+      "model_issue": null,
+      "measurements": {
+        "cpu": 0.5,
+        "disk": 93.8,
+        "memory": 20.1,
+        "loss": 0.0,
+        "latency": 0.09,
+        "jitter": 0.03,
+        "dns": true,
+        "tcp": 0.15
+      }
+    },
+    {
+      "node": "app-node",
+      "expected": "latency",
+      "predicted": "latency",
+      "verified": true,
+      "seconds": 1.40851,
+      "calls": 4,
+      "model_issue": null,
+      "measurements": {
+        "cpu": 10.7,
+        "disk": 0.0,
+        "memory": 8.2,
+        "loss": 0.0,
+        "latency": 160.73,
+        "jitter": 12.42,
+        "dns": true,
+        "tcp": 163.95
+      }
+    },
+    {
+      "node": "app-node",
+      "expected": "loss",
+      "predicted": "loss",
+      "verified": true,
+      "seconds": 1.17006,
+      "calls": 4,
+      "model_issue": null,
+      "measurements": {
+        "cpu": 0.5,
+        "disk": 0.0,
+        "memory": 8.3,
+        "loss": 35.0,
+        "latency": 0.09,
+        "jitter": 0.02,
+        "dns": true,
+        "tcp": 0.2
+      }
+    },
+    {
+      "node": "app-node",
+      "expected": "dns",
+      "predicted": "dns",
+      "verified": true,
+      "seconds": 0.51071,
+      "calls": 4,
+      "model_issue": null,
+      "measurements": {
+        "cpu": 27.8,
+        "disk": 0.0,
+        "memory": 8.3,
+        "loss": null,
+        "latency": null,
+        "jitter": null,
+        "dns": false,
+        "tcp": null
+      }
+    },
+    {
+      "node": "cache-node",
+      "expected": "cpu",
+      "predicted": "cpu",
+      "verified": true,
+      "seconds": 1.11947,
+      "calls": 4,
+      "model_issue": null,
+      "measurements": {
+        "cpu": 99.7,
+        "disk": 0.0,
+        "memory": 15.8,
+        "loss": 0.0,
+        "latency": 0.09,
+        "jitter": 0.07,
+        "dns": true,
+        "tcp": 0.18
+      }
+    },
+    {
+      "node": "cache-node",
+      "expected": "memory",
+      "predicted": "memory",
+      "verified": true,
+      "seconds": 1.16154,
+      "calls": 4,
+      "model_issue": null,
+      "measurements": {
+        "cpu": 0.6,
+        "disk": 0.0,
+        "memory": 87.8,
+        "loss": 0.0,
+        "latency": 0.13,
+        "jitter": 0.03,
+        "dns": true,
+        "tcp": 0.42
+      }
+    },
+    {
+      "node": "cache-node",
+      "expected": "disk",
+      "predicted": "disk",
+      "verified": true,
+      "seconds": 1.16091,
+      "calls": 4,
+      "model_issue": null,
+      "measurements": {
+        "cpu": 0.8,
+        "disk": 93.8,
+        "memory": 19.1,
+        "loss": 0.0,
+        "latency": 0.13,
+        "jitter": 0.04,
+        "dns": true,
+        "tcp": 0.39
+      }
+    },
+    {
+      "node": "cache-node",
+      "expected": "latency",
+      "predicted": "latency",
+      "verified": true,
+      "seconds": 1.39522,
+      "calls": 4,
+      "model_issue": null,
+      "measurements": {
+        "cpu": 0.5,
+        "disk": 0.0,
+        "memory": 7.4,
+        "loss": 0.0,
+        "latency": 161.62,
+        "jitter": 11.17,
+        "dns": true,
+        "tcp": 155.13
+      }
+    },
+    {
+      "node": "cache-node",
+      "expected": "loss",
+      "predicted": "loss",
+      "verified": true,
+      "seconds": 1.1672,
+      "calls": 4,
+      "model_issue": null,
+      "measurements": {
+        "cpu": 0.6,
+        "disk": 0.0,
+        "memory": 7.4,
+        "loss": 55.0,
+        "latency": 0.14,
+        "jitter": 0.04,
+        "dns": true,
+        "tcp": 0.21
+      }
+    },
+    {
+      "node": "cache-node",
+      "expected": "dns",
+      "predicted": "dns",
+      "verified": true,
+      "seconds": 0.49589,
+      "calls": 4,
+      "model_issue": null,
+      "measurements": {
+        "cpu": 0.1,
+        "disk": 0.0,
+        "memory": 7.6,
+        "loss": null,
+        "latency": null,
+        "jitter": null,
+        "dns": false,
+        "tcp": null
+      }
+    },
+    {
+      "node": "db-node",
+      "expected": "cpu",
+      "predicted": "cpu",
+      "verified": true,
+      "seconds": 1.11578,
+      "calls": 4,
+      "model_issue": null,
+      "measurements": {
+        "cpu": 100,
+        "disk": 0.0,
+        "memory": 19.5,
+        "loss": 0.0,
+        "latency": 0.06,
+        "jitter": 0.03,
+        "dns": true,
+        "tcp": 0.37
+      }
+    },
+    {
+      "node": "db-node",
+      "expected": "memory",
+      "predicted": "memory",
+      "verified": true,
+      "seconds": 1.13297,
+      "calls": 4,
+      "model_issue": null,
+      "measurements": {
+        "cpu": 0.6,
+        "disk": 0.0,
+        "memory": 88.1,
+        "loss": 0.0,
+        "latency": 0.13,
+        "jitter": 0.04,
+        "dns": true,
+        "tcp": 0.35
+      }
+    },
+    {
+      "node": "db-node",
+      "expected": "disk",
+      "predicted": "disk",
+      "verified": true,
+      "seconds": 1.12711,
+      "calls": 4,
+      "model_issue": null,
+      "measurements": {
+        "cpu": 0.5,
+        "disk": 93.8,
+        "memory": 19.3,
+        "loss": 0.0,
+        "latency": 0.1,
+        "jitter": 0.03,
+        "dns": true,
+        "tcp": 0.28
+      }
+    },
+    {
+      "node": "db-node",
+      "expected": "latency",
+      "predicted": "latency",
+      "verified": true,
+      "seconds": 1.41398,
+      "calls": 4,
+      "model_issue": null,
+      "measurements": {
+        "cpu": 0.5,
+        "disk": 0.0,
+        "memory": 7.5,
+        "loss": 0.0,
+        "latency": 157.47,
+        "jitter": 11.58,
+        "dns": true,
+        "tcp": 173.81
+      }
+    },
+    {
+      "node": "db-node",
+      "expected": "loss",
+      "predicted": "loss",
+      "verified": true,
+      "seconds": 1.20023,
+      "calls": 4,
+      "model_issue": null,
+      "measurements": {
+        "cpu": 2.2,
+        "disk": 0.0,
+        "memory": 7.4,
+        "loss": 30.0,
+        "latency": 0.13,
+        "jitter": 0.03,
+        "dns": true,
+        "tcp": 0.52
+      }
+    },
+    {
+      "node": "db-node",
+      "expected": "dns",
+      "predicted": "dns",
+      "verified": true,
+      "seconds": 0.50882,
+      "calls": 4,
+      "model_issue": null,
+      "measurements": {
+        "cpu": 0.1,
+        "disk": 0.0,
+        "memory": 7.5,
+        "loss": null,
+        "latency": null,
+        "jitter": null,
+        "dns": false,
+        "tcp": null
+      }
+    }
+  ]
+}

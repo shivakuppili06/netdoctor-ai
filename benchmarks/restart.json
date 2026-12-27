@@ -1,0 +1,13 @@
+{
+  "before_utc": "2026-12-27T06:40:32.341455+00:00",
+  "incident": 1,
+  "started": 3131.701621694,
+  "before_status": "pending",
+  "before_ms": 158.23,
+  "restored_status": "pending",
+  "restored_same_invocation": true,
+  "after_utc": "2026-12-27T06:40:44.192457+00:00",
+  "after_status": "verified",
+  "after_ms": 0.09,
+  "pending_rows": 0
+}

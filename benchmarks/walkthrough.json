@@ -1,0 +1,89 @@
+[
+  {
+    "mode": "docker",
+    "node": "app-node",
+    "diagnosis": "High network latency",
+    "status": "verified",
+    "units": {
+      "cpu": "%",
+      "memory": "%",
+      "disk": "%",
+      "latency": " ms",
+      "loss": "%",
+      "jitter": " ms",
+      "tcp": " ms",
+      "dns_ms": " ms"
+    },
+    "before": {
+      "cpu": 14.1,
+      "memory": 8.4,
+      "disk": 0.0,
+      "dns_ms": 0.4,
+      "latency": 160.57,
+      "loss": 0.0,
+      "jitter": 12.64,
+      "tcp": 165.4,
+      "dns": true
+    },
+    "after": {
+      "cpu": 0.8,
+      "memory": 8.3,
+      "disk": 0.0,
+      "dns_ms": 1.4,
+      "latency": 0.12,
+      "loss": 0.0,
+      "jitter": 0.04,
+      "tcp": 0.42,
+      "dns": true
+    },
+    "case": 1,
+    "seconds": 1.409,
+    "references": [
+      "guide-latency"
+    ]
+  },
+  {
+    "mode": "docker",
+    "node": "app-node",
+    "diagnosis": "High network latency",
+    "status": "verified",
+    "units": {
+      "cpu": "%",
+      "memory": "%",
+      "disk": "%",
+      "latency": " ms",
+      "loss": "%",
+      "jitter": " ms",
+      "tcp": " ms",
+      "dns_ms": " ms"
+    },
+    "before": {
+      "cpu": 11.4,
+      "memory": 8.5,
+      "disk": 0.0,
+      "dns_ms": 0.3,
+      "latency": 163.45,
+      "loss": 0.0,
+      "jitter": 10.13,
+      "tcp": 162.39,
+      "dns": true
+    },
+    "after": {
+      "cpu": 0.6,
+      "memory": 8.3,
+      "disk": 0.0,
+      "dns_ms": 0.5,
+      "latency": 0.1,
+      "loss": 0.0,
+      "jitter": 0.04,
+      "tcp": 0.21,
+      "dns": true
+    },
+    "case": 2,
+    "seconds": 1.433,
+    "references": [
+      "incident-1",
+      "guide-latency"
+    ]
+  }
+]

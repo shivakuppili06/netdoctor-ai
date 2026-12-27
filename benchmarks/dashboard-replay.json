@@ -1,0 +1,97 @@
+{
+  "method": "Streamlit AppTest replay of saved Docker readings and Ollama answers. No new inference. Every proposal declined.",
+  "cases": [
+    {
+      "id": 1,
+      "status": "pending",
+      "approval_button": true
+    },
+    {
+      "id": 2,
+      "status": "review",
+      "approval_button": false
+    },
+    {
+      "id": 3,
+      "status": "review",
+      "approval_button": false
+    },
+    {
+      "id": 4,
+      "status": "review",
+      "approval_button": false
+    },
+    {
+      "id": 5,
+      "status": "review",
+      "approval_button": false
+    },
+    {
+      "id": 6,
+      "status": "review",
+      "approval_button": false
+    },
+    {
+      "id": 7,
+      "status": "pending",
+      "approval_button": true
+    },
+    {
+      "id": 8,
+      "status": "review",
+      "approval_button": false
+    },
+    {
+      "id": 9,
+      "status": "review",
+      "approval_button": false
+    },
+    {
+      "id": 10,
+      "status": "review",
+      "approval_button": false
+    },
+    {
+      "id": 11,
+      "status": "review",
+      "approval_button": false
+    },
+    {
+      "id": 12,
+      "status": "pending",
+      "approval_button": true
+    },
+    {
+      "id": 13,
+      "status": "pending",
+      "approval_button": true
+    },
+    {
+      "id": 14,
+      "status": "review",
+      "approval_button": false
+    },
+    {
+      "id": 15,
+      "status": "review",
+      "approval_button": false
+    },
+    {
+      "id": 16,
+      "status": "review",
+      "approval_button": false
+    },
+    {
+      "id": 17,
+      "status": "review",
+      "approval_button": false
+    },
+    {
+      "id": 18,
+      "status": "pending",
+      "approval_button": true
+    }
+  ],
+  "review": 13,
+  "approval_offered": 5
+}

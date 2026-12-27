@@ -1,0 +1,409 @@
+{
+  "models": [
+    "qwen2.5:1.5b",
+    "qwen2.5:7b"
+  ],
+  "inputs": "Original 18 cases in order, identical seven readings, six ordered runbooks and prompt.",
+  "settings_source": "Both run records",
+  "rubric": {
+    "faithful": "The correct issue and abnormal value with unit (or failed DNS) must be reported. All factual statements and recommendations must be supported, including at least one diagnostic check. A wrong issue, missing reply or unsupported comparison fails.",
+    "supported_ids": "Credit each cited guide if supplied, relevant to the expected fault, and supporting at least one specific diagnostic check in the reply. A separate factual error can still fail faithfulness.",
+    "valid_ids": "ID appears in the supplied guides.",
+    "relevant_ids": "The cited ID matches the expected issue's supplied guide."
+  },
+  "scores": [
+    {
+      "cases": 18,
+      "replies": 18,
+      "correct_labels": 8,
+      "faithful": 3,
+      "citations": 18,
+      "valid_ids": 18,
+      "relevant_ids": 8,
+      "supported_citations": 8,
+      "cases_fully_cited": 8,
+      "retrieval_questions": 0,
+      "retrieval_top1": 0,
+      "median_seconds": 2.782
+    },
+    {
+      "cases": 18,
+      "replies": 18,
+      "correct_labels": 15,
+      "faithful": 13,
+      "citations": 18,
+      "valid_ids": 18,
+      "relevant_ids": 17,
+      "supported_citations": 16,
+      "cases_fully_cited": 16,
+      "retrieval_questions": 0,
+      "retrieval_top1": 0,
+      "median_seconds": 7.924
+    }
+  ],
+  "paired_change": {
+    "correct": {
+      "gained": [
+        2,
+        4,
+        5,
+        6,
+        8,
+        11,
+        14,
+        17
+      ],
+      "lost": [
+        12
+      ],
+      "unchanged": 9,
+      "percentage_point_change": 38.9
+    },
+    "faithful": {
+      "gained": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        8,
+        9,
+        13,
+        14,
+        15
+      ],
+      "lost": [
+        12
+      ],
+      "unchanged": 6,
+      "percentage_point_change": 55.6
+    },
+    "supported": {
+      "gained": [
+        2,
+        4,
+        5,
+        6,
+        8,
+        10,
+        14,
+        16,
+        17
+      ],
+      "lost": [
+        12
+      ],
+      "unchanged": 8,
+      "percentage_point_change": 44.4
+    }
+  },
+  "cases": [
+    {
+      "id": 1,
+      "expected": "cpu",
+      "node": "app-node",
+      "correct": [
+        true,
+        true
+      ],
+      "faithful": [
+        false,
+        true
+      ],
+      "supported": [
+        true,
+        true
+      ]
+    },
+    {
+      "id": 2,
+      "expected": "memory",
+      "node": "app-node",
+      "correct": [
+        false,
+        true
+      ],
+      "faithful": [
+        false,
+        true
+      ],
+      "supported": [
+        false,
+        true
+      ]
+    },
+    {
+      "id": 3,
+      "expected": "disk",
+      "node": "app-node",
+      "correct": [
+        true,
+        true
+      ],
+      "faithful": [
+        false,
+        true
+      ],
+      "supported": [
+        true,
+        true
+      ]
+    },
+    {
+      "id": 4,
+      "expected": "latency",
+      "node": "app-node",
+      "correct": [
+        false,
+        true
+      ],
+      "faithful": [
+        false,
+        true
+      ],
+      "supported": [
+        false,
+        true
+      ]
+    },
+    {
+      "id": 5,
+      "expected": "loss",
+      "node": "app-node",
+      "correct": [
+        false,
+        true
+      ],
+      "faithful": [
+        false,
+        true
+      ],
+      "supported": [
+        false,
+        true
+      ]
+    },
+    {
+      "id": 6,
+      "expected": "dns",
+      "node": "app-node",
+      "correct": [
+        false,
+        true
+      ],
+      "faithful": [
+        false,
+        true
+      ],
+      "supported": [
+        false,
+        true
+      ]
+    },
+    {
+      "id": 7,
+      "expected": "cpu",
+      "node": "cache-node",
+      "correct": [
+        true,
+        true
+      ],
+      "faithful": [
+        true,
+        true
+      ],
+      "supported": [
+        true,
+        true
+      ]
+    },
+    {
+      "id": 8,
+      "expected": "memory",
+      "node": "cache-node",
+      "correct": [
+        false,
+        true
+      ],
+      "faithful": [
+        false,
+        true
+      ],
+      "supported": [
+        false,
+        true
+      ]
+    },
+    {
+      "id": 9,
+      "expected": "disk",
+      "node": "cache-node",
+      "correct": [
+        true,
+        true
+      ],
+      "faithful": [
+        false,
+        true
+      ],
+      "supported": [
+        true,
+        true
+      ]
+    },
+    {
+      "id": 10,
+      "expected": "latency",
+      "node": "cache-node",
+      "correct": [
+        false,
+        false
+      ],
+      "faithful": [
+        false,
+        false
+      ],
+      "supported": [
+        false,
+        true
+      ]
+    },
+    {
+      "id": 11,
+      "expected": "loss",
+      "node": "cache-node",
+      "correct": [
+        false,
+        true
+      ],
+      "faithful": [
+        false,
+        false
+      ],
+      "supported": [
+        false,
+        false
+      ]
+    },
+    {
+      "id": 12,
+      "expected": "dns",
+      "node": "cache-node",
+      "correct": [
+        true,
+        false
+      ],
+      "faithful": [
+        true,
+        false
+      ],
+      "supported": [
+        true,
+        false
+      ]
+    },
+    {
+      "id": 13,
+      "expected": "cpu",
+      "node": "db-node",
+      "correct": [
+        true,
+        true
+      ],
+      "faithful": [
+        false,
+        true
+      ],
+      "supported": [
+        true,
+        true
+      ]
+    },
+    {
+      "id": 14,
+      "expected": "memory",
+      "node": "db-node",
+      "correct": [
+        false,
+        true
+      ],
+      "faithful": [
+        false,
+        true
+      ],
+      "supported": [
+        false,
+        true
+      ]
+    },
+    {
+      "id": 15,
+      "expected": "disk",
+      "node": "db-node",
+      "correct": [
+        true,
+        true
+      ],
+      "faithful": [
+        false,
+        true
+      ],
+      "supported": [
+        true,
+        true
+      ]
+    },
+    {
+      "id": 16,
+      "expected": "latency",
+      "node": "db-node",
+      "correct": [
+        false,
+        false
+      ],
+      "faithful": [
+        false,
+        false
+      ],
+      "supported": [
+        false,
+        true
+      ]
+    },
+    {
+      "id": 17,
+      "expected": "loss",
+      "node": "db-node",
+      "correct": [
+        false,
+        true
+      ],
+      "faithful": [
+        false,
+        false
+      ],
+      "supported": [
+        false,
+        true
+      ]
+    },
+    {
+      "id": 18,
+      "expected": "dns",
+      "node": "db-node",
+      "correct": [
+        true,
+        true
+      ],
+      "faithful": [
+        true,
+        true
+      ],
+      "supported": [
+        true,
+        true
+      ]
+    }
+  ]
+}

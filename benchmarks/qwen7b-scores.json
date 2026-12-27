@@ -1,0 +1,14 @@
+{
+  "cases": 18,
+  "replies": 18,
+  "correct_labels": 15,
+  "faithful": 13,
+  "citations": 18,
+  "valid_ids": 18,
+  "relevant_ids": 17,
+  "supported_citations": 16,
+  "cases_fully_cited": 16,
+  "retrieval_questions": 0,
+  "retrieval_top1": 0,
+  "median_seconds": 7.924
+}

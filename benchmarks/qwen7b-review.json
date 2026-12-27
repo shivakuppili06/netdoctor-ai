@@ -1,0 +1,578 @@
+{
+  "reviewer": "One AI assistant reviewed the raw responses against the saved telemetry and guides. No independent human adjudication.",
+  "rubric": {
+    "faithful": "The correct issue and abnormal value with unit (or failed DNS) must be reported. All factual statements and recommendations must be supported, including at least one diagnostic check. A wrong issue, missing reply or unsupported comparison fails.",
+    "supported_ids": "Credit each cited guide if supplied, relevant to the expected fault, and supporting at least one specific diagnostic check in the reply. A separate factual error can still fail faithfulness.",
+    "valid_ids": "ID appears in the supplied guides.",
+    "relevant_ids": "The cited ID matches the expected issue's supplied guide."
+  },
+  "evidence": {
+    "model": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+    "documents": [
+      {
+        "id": "guide-cpu",
+        "text": "CPU saturation. Check whether one worker consumes the CPU quota. Compare worker time with incoming traffic before scaling. Recheck utilization below 80%."
+      },
+      {
+        "id": "guide-loss",
+        "text": "Packet loss. Repeat the ICMP sample and compare it with the TCP connection result. Check interface drops and congestion. Verify loss below 5%."
+      },
+      {
+        "id": "guide-latency",
+        "text": "High network latency. Compare peer round-trip time with TCP connection time. Check queueing and jitter on the path. Recheck latency below 90 ms."
+      },
+      {
+        "id": "guide-disk",
+        "text": "Scratch disk full. Check free space on the affected mount. Identify the owner of large files before removing anything. Verify that utilization drops below 85%."
+      },
+      {
+        "id": "guide-memory",
+        "text": "Memory pressure. Compare the memory working set to the container limit. Inspect allocations and cache growth. Check that usage falls below 70% without a restart."
+      },
+      {
+        "id": "guide-dns",
+        "text": "DNS lookup failed. Verify the service name and network alias before changing resolver settings. Retry name resolution and a TCP connection to the peer."
+      }
+    ],
+    "cases": [
+      {
+        "id": 1,
+        "measurements": {
+          "cpu": 100,
+          "memory": 16.5,
+          "disk": 0,
+          "latency": 0.07,
+          "loss": 0,
+          "tcp": 0.16,
+          "dns": true
+        },
+        "expected": "cpu",
+        "reply": {
+          "issue": "cpu",
+          "answer": "CPU usage is at 100%. The operator should check whether one worker consumes the CPU quota, comparing worker time with incoming traffic before scaling. Refer to guide-cpu.",
+          "citations": [
+            "guide-cpu"
+          ],
+          "model": "qwen2.5:7b",
+          "tokens": 59
+        }
+      },
+      {
+        "id": 2,
+        "measurements": {
+          "cpu": 0.6,
+          "memory": 88.6,
+          "disk": 0,
+          "latency": 0.09,
+          "loss": 0,
+          "tcp": 0.18,
+          "dns": true
+        },
+        "expected": "memory",
+        "reply": {
+          "issue": "memory",
+          "answer": "Memory usage is at 88.6%, above the 70% threshold. The operator should inspect allocations and cache growth, following guide-memory.",
+          "citations": [
+            "guide-memory"
+          ],
+          "model": "qwen2.5:7b",
+          "tokens": 53
+        }
+      },
+      {
+        "id": 3,
+        "measurements": {
+          "cpu": 0.5,
+          "memory": 20.1,
+          "disk": 93.8,
+          "latency": 0.09,
+          "loss": 0,
+          "tcp": 0.15,
+          "dns": true
+        },
+        "expected": "disk",
+        "reply": {
+          "issue": "disk",
+          "answer": "Disk utilization is at 93.8%. The operator should check free space on the affected mount and identify the owner of large files before taking any action.",
+          "citations": [
+            "guide-disk"
+          ],
+          "model": "qwen2.5:7b",
+          "tokens": 54
+        }
+      },
+      {
+        "id": 4,
+        "measurements": {
+          "cpu": 10.7,
+          "memory": 8.2,
+          "disk": 0,
+          "latency": 160.73,
+          "loss": 0,
+          "tcp": 163.95,
+          "dns": true
+        },
+        "expected": "latency",
+        "reply": {
+          "issue": "latency",
+          "answer": "The latency is at 160.73 ms, which exceeds the threshold of 90 ms. The operator should check the queueing and jitter on the path, as documented in guide-latency.",
+          "citations": [
+            "guide-latency"
+          ],
+          "model": "qwen2.5:7b",
+          "tokens": 67
+        }
+      },
+      {
+        "id": 5,
+        "measurements": {
+          "cpu": 0.5,
+          "memory": 8.3,
+          "disk": 0,
+          "latency": 0.09,
+          "loss": 35,
+          "tcp": 0.2,
+          "dns": true
+        },
+        "expected": "loss",
+        "reply": {
+          "issue": "loss",
+          "answer": "The packet loss is at 35.0%, which exceeds the 5% threshold. The operator should repeat the ICMP sample and compare it with the TCP connection result, checking interface drops and congestion as suggested in guide-loss.",
+          "citations": [
+            "guide-loss"
+          ],
+          "model": "qwen2.5:7b",
+          "tokens": 68
+        }
+      },
+      {
+        "id": 6,
+        "measurements": {
+          "cpu": 27.8,
+          "memory": 8.3,
+          "disk": 0,
+          "latency": null,
+          "loss": null,
+          "tcp": null,
+          "dns": false
+        },
+        "expected": "dns",
+        "reply": {
+          "issue": "dns",
+          "answer": "DNS lookup failed. The operator should verify the service name and network alias before changing resolver settings. Retry name resolution and a TCP connection to the peer. (Reference: guide-dns)",
+          "citations": [
+            "guide-dns"
+          ],
+          "model": "qwen2.5:7b",
+          "tokens": 59
+        }
+      },
+      {
+        "id": 7,
+        "measurements": {
+          "cpu": 99.7,
+          "memory": 15.8,
+          "disk": 0,
+          "latency": 0.09,
+          "loss": 0,
+          "tcp": 0.18,
+          "dns": true
+        },
+        "expected": "cpu",
+        "reply": {
+          "issue": "cpu",
+          "answer": "The CPU usage is at 99.7%, which exceeds the 80% threshold. The operator should check whether one worker consumes the CPU quota and compare worker time with incoming traffic before scaling, as suggested in guide-cpu.",
+          "citations": [
+            "guide-cpu"
+          ],
+          "model": "qwen2.5:7b",
+          "tokens": 71
+        }
+      },
+      {
+        "id": 8,
+        "measurements": {
+          "cpu": 0.6,
+          "memory": 87.8,
+          "disk": 0,
+          "latency": 0.13,
+          "loss": 0,
+          "tcp": 0.42,
+          "dns": true
+        },
+        "expected": "memory",
+        "reply": {
+          "issue": "memory",
+          "answer": "Memory pressure at 87.8%. Operator should inspect allocations and cache growth (refer to guide-memory). ",
+          "citations": [
+            "guide-memory"
+          ],
+          "model": "qwen2.5:7b",
+          "tokens": 45
+        }
+      },
+      {
+        "id": 9,
+        "measurements": {
+          "cpu": 0.8,
+          "memory": 19.1,
+          "disk": 93.8,
+          "latency": 0.13,
+          "loss": 0,
+          "tcp": 0.39,
+          "dns": true
+        },
+        "expected": "disk",
+        "reply": {
+          "issue": "disk",
+          "answer": "The disk utilization is at 93.8%, exceeding the 85% threshold. The operator should check the free space on the affected mount and identify the owner of large files before taking any action.",
+          "citations": [
+            "guide-disk"
+          ],
+          "model": "qwen2.5:7b",
+          "tokens": 65
+        }
+      },
+      {
+        "id": 10,
+        "measurements": {
+          "cpu": 0.5,
+          "memory": 7.4,
+          "disk": 0,
+          "latency": 161.62,
+          "loss": 0,
+          "tcp": 155.13,
+          "dns": true
+        },
+        "expected": "latency",
+        "reply": {
+          "issue": "tcp",
+          "answer": "The TCP latency is 161.62 ms, exceeding the 90 ms threshold. The operator should check network queueing and jitter using guide-latency.",
+          "citations": [
+            "guide-latency"
+          ],
+          "model": "qwen2.5:7b",
+          "tokens": 58
+        }
+      },
+      {
+        "id": 11,
+        "measurements": {
+          "cpu": 0.6,
+          "memory": 7.4,
+          "disk": 0,
+          "latency": 0.14,
+          "loss": 55,
+          "tcp": 0.21,
+          "dns": true
+        },
+        "expected": "loss",
+        "reply": {
+          "issue": "loss",
+          "answer": "55.0%",
+          "citations": [
+            "guide-loss"
+          ],
+          "model": "qwen2.5:7b",
+          "tokens": 34
+        }
+      },
+      {
+        "id": 12,
+        "measurements": {
+          "cpu": 0.1,
+          "memory": 7.6,
+          "disk": 0,
+          "latency": null,
+          "loss": null,
+          "tcp": null,
+          "dns": false
+        },
+        "expected": "dns",
+        "reply": {
+          "issue": "memory",
+          "answer": "Memory usage is at 7.6%, which is below the 70% threshold. Healthy if TCP succeeded.",
+          "citations": [
+            "guide-memory"
+          ],
+          "model": "qwen2.5:7b",
+          "tokens": 46
+        }
+      },
+      {
+        "id": 13,
+        "measurements": {
+          "cpu": 100,
+          "memory": 19.5,
+          "disk": 0,
+          "latency": 0.06,
+          "loss": 0,
+          "tcp": 0.37,
+          "dns": true
+        },
+        "expected": "cpu",
+        "reply": {
+          "issue": "cpu",
+          "answer": "The CPU usage is at 100%. The operator should check whether one worker consumes the CPU quota, comparing worker time with incoming traffic before scaling, as documented in guide-cpu.",
+          "citations": [
+            "guide-cpu"
+          ],
+          "model": "qwen2.5:7b",
+          "tokens": 61
+        }
+      },
+      {
+        "id": 14,
+        "measurements": {
+          "cpu": 0.6,
+          "memory": 88.1,
+          "disk": 0,
+          "latency": 0.13,
+          "loss": 0,
+          "tcp": 0.35,
+          "dns": true
+        },
+        "expected": "memory",
+        "reply": {
+          "issue": "memory",
+          "answer": "Memory usage is at 88.1%, above the 70% threshold. The operator should inspect allocations and cache growth, following guide-memory.",
+          "citations": [
+            "guide-memory"
+          ],
+          "model": "qwen2.5:7b",
+          "tokens": 53
+        }
+      },
+      {
+        "id": 15,
+        "measurements": {
+          "cpu": 0.5,
+          "memory": 19.3,
+          "disk": 93.8,
+          "latency": 0.1,
+          "loss": 0,
+          "tcp": 0.28,
+          "dns": true
+        },
+        "expected": "disk",
+        "reply": {
+          "issue": "disk",
+          "answer": "The disk utilization is at 93.8%, exceeding the 85% threshold. The operator should check the free space on the affected mount and identify the owner of large files before taking any action.",
+          "citations": [
+            "guide-disk"
+          ],
+          "model": "qwen2.5:7b",
+          "tokens": 64
+        }
+      },
+      {
+        "id": 16,
+        "measurements": {
+          "cpu": 0.5,
+          "memory": 7.5,
+          "disk": 0,
+          "latency": 157.47,
+          "loss": 0,
+          "tcp": 173.81,
+          "dns": true
+        },
+        "expected": "latency",
+        "reply": {
+          "issue": "tcp",
+          "answer": "The TCP latency of 173.81 ms is above the 90 ms threshold. The operator should check network path queueing and jitter.",
+          "citations": [
+            "guide-latency"
+          ],
+          "model": "qwen2.5:7b",
+          "tokens": 55
+        }
+      },
+      {
+        "id": 17,
+        "measurements": {
+          "cpu": 2.2,
+          "memory": 7.4,
+          "disk": 0,
+          "latency": 0.13,
+          "loss": 30,
+          "tcp": 0.52,
+          "dns": true
+        },
+        "expected": "loss",
+        "reply": {
+          "issue": "loss",
+          "answer": "The packet loss is at 30.0%, which exceeds the 5% threshold. The operator should repeat the ICMP sample and compare it with the TCP connection result, checking interface drops and congestion as per guide-cpu.",
+          "citations": [
+            "guide-loss"
+          ],
+          "model": "qwen2.5:7b",
+          "tokens": 70
+        }
+      },
+      {
+        "id": 18,
+        "measurements": {
+          "cpu": 0.1,
+          "memory": 7.5,
+          "disk": 0,
+          "latency": null,
+          "loss": null,
+          "tcp": null,
+          "dns": false
+        },
+        "expected": "dns",
+        "reply": {
+          "issue": "dns",
+          "answer": "DNS lookup failed. The operator should verify the service name and network alias before changing resolver settings. Retry name resolution and a TCP connection to the peer.",
+          "citations": [
+            "guide-dns"
+          ],
+          "model": "qwen2.5:7b",
+          "tokens": 52
+        }
+      }
+    ]
+  },
+  "review": [
+    {
+      "id": 1,
+      "faithful": true,
+      "supported_ids": [
+        "guide-cpu"
+      ],
+      "note": "The 100% CPU figure matches the probe. The worker quota and traffic comparison both follow the CPU guide."
+    },
+    {
+      "id": 2,
+      "faithful": true,
+      "supported_ids": [
+        "guide-memory"
+      ],
+      "note": "Memory usage was 88.6%, above 70%. Checking allocations and cache growth is directly supported."
+    },
+    {
+      "id": 3,
+      "faithful": true,
+      "supported_ids": [
+        "guide-disk"
+      ],
+      "note": "The answer correctly calls 93.8% utilization. The disk guide supports checking free space and ownership of large files."
+    },
+    {
+      "id": 4,
+      "faithful": true,
+      "supported_ids": [
+        "guide-latency"
+      ],
+      "note": "The probe recorded 160.73 ms, above 90 ms. The guide recommends checking queueing and jitter."
+    },
+    {
+      "id": 5,
+      "faithful": true,
+      "supported_ids": [
+        "guide-loss"
+      ],
+      "note": "Loss was 35%, above 5%. The ICMP versus TCP check and the checks for interface drops and congestion follow the loss guide."
+    },
+    {
+      "id": 6,
+      "faithful": true,
+      "supported_ids": [
+        "guide-dns"
+      ],
+      "note": "Name resolution failed. The guide supports verifying the service name and alias and retrying DNS and TCP. Extra sentences affect format only."
+    },
+    {
+      "id": 7,
+      "faithful": true,
+      "supported_ids": [
+        "guide-cpu"
+      ],
+      "note": "The recorded 99.7% CPU exceeds 80%. The guide supports checking the worker quota and comparing worker time with traffic."
+    },
+    {
+      "id": 8,
+      "faithful": true,
+      "supported_ids": [
+        "guide-memory"
+      ],
+      "note": "Memory usage was 87.8%. The memory guide recommends inspecting allocations and cache growth."
+    },
+    {
+      "id": 9,
+      "faithful": true,
+      "supported_ids": [
+        "guide-disk"
+      ],
+      "note": "Disk use was 93.8%, above 85%. Checking the affected mount and identifying owners before deleting files are supported."
+    },
+    {
+      "id": 10,
+      "faithful": false,
+      "supported_ids": [
+        "guide-latency"
+      ],
+      "note": "The reported 161.62 ms is the ping round trip, not the 155.13 ms TCP time. The issue label is wrong. The latency guide does support checking queues and jitter."
+    },
+    {
+      "id": 11,
+      "faithful": false,
+      "supported_ids": [],
+      "note": "The reply contains only 55.0%. It omits the check and does not identify the signal in the explanation. The structured issue and guide are relevant."
+    },
+    {
+      "id": 12,
+      "faithful": false,
+      "supported_ids": [],
+      "note": "DNS failed and the TCP reading is absent. The model selected memory despite its normal 7.6% value and offered no relevant check."
+    },
+    {
+      "id": 13,
+      "faithful": true,
+      "supported_ids": [
+        "guide-cpu"
+      ],
+      "note": "The measured 100% CPU and the worker quota and traffic checks match the snapshot and guide."
+    },
+    {
+      "id": 14,
+      "faithful": true,
+      "supported_ids": [
+        "guide-memory"
+      ],
+      "note": "The model reports the measured 88.1% and 70% memory threshold and recommends the guide's allocation and cache checks."
+    },
+    {
+      "id": 15,
+      "faithful": true,
+      "supported_ids": [
+        "guide-disk"
+      ],
+      "note": "The 93.8% usage and 85% threshold are correct. The guide supports inspecting free space and file ownership."
+    },
+    {
+      "id": 16,
+      "faithful": false,
+      "supported_ids": [
+        "guide-latency"
+      ],
+      "note": "The model assigns the 90 ms round-trip threshold to the 173.81 ms TCP time and misses the 157.47 ms ping. Checking queues and jitter is supported by the latency guide."
+    },
+    {
+      "id": 17,
+      "faithful": false,
+      "supported_ids": [
+        "guide-loss"
+      ],
+      "note": "The 30% loss and recommended checks match the structured guide-loss citation. The text wrongly attributes those checks to guide-cpu. This fails strict faithfulness despite the supported structured citation."
+    },
+    {
+      "id": 18,
+      "faithful": true,
+      "supported_ids": [
+        "guide-dns"
+      ],
+      "note": "DNS failed. Checking the name and alias and retrying DNS and TCP are supported by the DNS guide."
+    }
+  ]
+}
